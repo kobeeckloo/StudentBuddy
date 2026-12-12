@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudentBuddy – studeren met overzicht</title>
+  <meta name="description" content="Studietips, een takenlijst en ontspanningsoefeningen voor studenten. Geen account nodig.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Ga naar inhoud</a>
+
+  <header class="site-header">
+    <a class="logo" href="#top">StudentBuddy</a>
+    <nav aria-label="Hoofdnavigatie">
+      <ul>
+        <li><a href="#tips">Studietips</a></li>
+        <li><a href="#taken">Takenlijst</a></li>
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#pauze">Pauze</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <h1>Houd overzicht.<br>Neem tijd om op te laden.</h1>
+      <p>Lees studietips, schrijf je taken op en neem een korte pauze. Zonder account, gewoon openen en beginnen.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#taken">Start je takenlijst</a>
+        <a class="btn btn-ghost" href="#pauze">Kies een pauze</a>
+      </div>
+    </section>
+
+    <section class="section" id="tips" aria-labelledby="tips-title">
+      <h2 id="tips-title">Studietips</h2>
+      <p class="intro">Kleine gewoontes die je studie lichter maken. Klik op een tip voor de uitleg.</p>
+      <div class="tips">
+        <details>
+          <summary>Plan per week, niet per dag</summary>
+          <p>Zet bij het begin van de week je deadlines en lessen op een rij. Verdeel daarna je taken over de dagen, zodat je niet elke avond opnieuw moet beslissen wat je gaat doen.</p>
+        </details>
+        <details>
+          <summary>Werk in blokken van 25 minuten</summary>
+          <p>Studeer 25 minuten geconcentreerd en neem dan 5 minuten pauze. Korte blokken maken beginnen makkelijker en houden je aandacht scherp. <a href="#focus">Probeer de focustimer.</a></p>
+        </details>
+        <details>
+          <summary>Begin met de moeilijkste taak</summary>
+          <p>Je energie is vooraan in de studiesessie het hoogst. Pak daarom eerst de taak aan waar je tegenop ziet. De rest voelt daarna lichter.</p>
+        </details>
+        <details>
+          <summary>Leg je gsm buiten bereik</summary>
+          <p>Zet je telefoon in een andere kamer of in een lade. Meldingen onderbreken je focus, ook als je ze niet opent.</p>
+        </details>
+        <details>
+          <summary>Herhaal in plaats van herlezen</summary>
+          <p>Test jezelf met vragen of leg de leerstof uit aan iemand anders. Zo onthoud je meer dan met nog een keer over de tekst te lezen.</p>
+        </details>
+        <details>
+          <summary>Plan je pauzes in</summary>
+          <p>Zet pauzes net zo vast in je planning als studietijd. Beweeg, drink water en kijk even van je scherm weg.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="taken" aria-labelledby="taken-title">
+      <h2 id="taken-title">Takenlijst</h2>
+      <p class="intro">Schrijf op wat je moet doen en vink af wat klaar is. Je lijst blijft bewaard op dit toestel.</p>
+
+      <div class="todo">
+        <div class="todo-form">
+          <label for="task-input" class="sr-only">Nieuwe taak</label>
+          <input id="task-input" type="text" placeholder="Bijvoorbeeld: samenvatting hoofdstuk 3" maxlength="100" autocomplete="off">
+          <label for="task-due" class="due-label">Deadline <span class="optional">(optioneel)</span></label>
+          <input id="task-due" type="date">
+          <button class="btn" id="task-add" type="button">Taak toevoegen</button>
+        </div>
+        <p class="form-error" id="task-error" role="alert" hidden>Typ eerst wat je moet doen.</p>
+        <div class="todo-bar">
+          <p class="todo-count" id="task-count" aria-live="polite"></p>
+          <div class="filters" role="group" aria-label="Toon taken">
+            <button type="button" class="filter" data-filter="all" aria-pressed="true">Alle</button>
+            <button type="button" class="filter" data-filter="open" aria-pressed="false">Te doen</button>
+            <button type="button" class="filter" data-filter="done" aria-pressed="false">Klaar</button>
+          </div>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="task-empty" class="empty">Nog geen taken. Voeg je eerste taak toe om te beginnen.</p>
+        <button type="button" class="link-btn" id="clear-done" hidden>Afgevinkte taken wissen</button>
+      </div>
+    </section>
+
+        <section class="section" id="focus" aria-labelledby="focus-title">
+      <h2 id="focus-title">Focustimer</h2>
+      <p class="intro">Werk geconcentreerd en neem daarna een korte pauze. Kies zelf hoe lang. Na een focusblok stellen we een pauze-oefening voor.</p>
+
+      <div class="timer">
+        <div class="timer-modes" role="group" aria-label="Kies een blok">
+          <button type="button" class="filter" data-mode="focus" aria-pressed="true">Focus · <span id="label-focus">25</span> min</button>
+          <button type="button" class="filter" data-mode="break" aria-pressed="false">Pauze · <span id="label-break">5</span> min</button>
+        </div>
+        <p class="timer-time" id="timer-time" aria-live="off">25:00</p>
+        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+        <div class="timer-actions">
+          <button class="btn" type="button" id="timer-start">Start</button>
+          <button class="btn btn-ghost" type="button" id="timer-reset">Herstart</button>
+        </div>
+        <p class="timer-status" id="timer-status" aria-live="polite">Klaar om te beginnen.</p>
+        <p class="timer-blocks" id="timer-blocks"></p>
+        <details class="timer-settings">
+          <summary>Tijden aanpassen</summary>
+          <div class="settings-row">
+            <label for="set-focus">Focus <span class="optional">(minuten)</span></label>
+            <input id="set-focus" type="number" min="1" max="120" step="1" value="25" inputmode="numeric">
+            <label for="set-break">Pauze <span class="optional">(minuten)</span></label>
+            <input id="set-break" type="number" min="1" max="60" step="1" value="5" inputmode="numeric">
+            <button type="button" class="link-btn" id="set-default">Standaard (25 / 5)</button>
+          </div>
+          <p class="settings-note" id="settings-note" aria-live="polite"></p>
+        </details>
+        <div class="timer-done" id="timer-done" hidden>
+          <p><strong>Goed gewerkt!</strong> Tijd voor een korte pauze.</p>
+          <a class="btn" href="#pauze">Kies een pauze-oefening</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pauze" aria-labelledby="pauze-title">
+      <h2 id="pauze-title">Pauze</h2>
+      <p class="intro">Kies een oefening. Die start meteen.</p>
+
+      <div class="break-grid">
+        <article class="break-card">
+          <h3>Rustig ademhalen</h3>
+          <p>Adem 4 seconden in, houd 4 seconden vast en adem 4 seconden uit. Volg de cirkel.</p>
+          <button class="btn" type="button" data-activity="breathing">Start ademhaling</button>
+        </article>
+        <article class="break-card">
+          <h3>Nek en schouders losmaken</h3>
+          <p>Vier korte bewegingen om spanning van het zitten los te laten.</p>
+          <button class="btn" type="button" data-activity="stretch">Start stretch</button>
+        </article>
+        <article class="break-card">
+          <h3>5-4-3-2-1 aandacht</h3>
+          <p>Richt je aandacht op wat je ziet, voelt en hoort. Dat haalt je gedachten uit de studiestress.</p>
+          <button class="btn" type="button" data-activity="senses">Start oefening</button>
+        </article>
+      </div>
+
+      <div class="activity" id="activity" hidden aria-live="polite">
+        <h3 id="activity-title"></h3>
+        <p class="activity-step" id="activity-step"></p>
+        <div class="orb-wrap" id="orb-wrap" hidden><div class="orb" id="orb"></div></div>
+        <p class="activity-text" id="activity-text"></p>
+        <div class="activity-actions">
+          <button class="btn" type="button" id="activity-next">Volgende</button>
+          <button class="btn btn-ghost" type="button" id="activity-stop">Stoppen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>StudentBuddy · Sprint 2 · Teamvaardigheden, UCLL</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
